@@ -1,0 +1,35 @@
+# Environment variables
+.env
+
+# Telegram Client Sessions
+*.session
+*.session-journal
+
+# Local State / Database
+message_map.json
+english_message_map.json
+pending_signal.json
+postgres_data/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Verification/Test Scripts (Optional to ignore, but keeps repo clean)
+reproduce_issue.py
+reproduce_issue_v2.py
+verify_forwarding.py
+verify_translation.py
+verify_mixed_content.py
+verify_caption.py
+verify_media.py
+verify_footer.py
+
+# Logs
+*.log
+
+# Docker
+.dockerignore
