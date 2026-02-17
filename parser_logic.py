@@ -105,16 +105,17 @@ def parse_full_signal(text):
     # ...
     
     match_simple_pair = re.search(
-        r"^\s*([A-Z0-9]+)(?:USDT|USD)?\s*\n.*?(LONG|SHORT).*?LEV\s*:\s*(.*?)\n.*?ENTERY POINT.*?:(.*?)\n.*?((?:⭐️TARGET\s*\d+\s*:\s*[\d\.]+\s*)+).*?STOP\s*:\s*([\d\.]+)",
+        r"^\s*([A-Z0-9]+)(?:USDT|USD)?(.*?)\n.*?(LONG|SHORT).*?LEV\s*:\s*(.*?)\n.*?ENTERY POINT.*?\s*:\s*(.*?)\n.*?((?:⭐️TARGET\s*\d+\s*:\s*[\d\.]+\s*)+).*?STOP\s*:\s*([\d\.]+)",
         text, re.MULTILINE | re.DOTALL | re.IGNORECASE
     )
     if match_simple_pair:
         pair = match_simple_pair.group(1).strip() + " | USDT"
-        signal_type = "LONG" if "LONG" in match_simple_pair.group(2).upper() else "SHORT"
-        leverage = match_simple_pair.group(3).strip()
-        entry = match_simple_pair.group(4).strip().replace('MARKET ~', '').strip()
-        targets_block = match_simple_pair.group(5)
-        stop_loss = match_simple_pair.group(6).strip()
+        notes = match_simple_pair.group(2).strip()
+        signal_type = "LONG" if "LONG" in match_simple_pair.group(3).upper() else "SHORT"
+        leverage = match_simple_pair.group(4).strip()
+        entry = match_simple_pair.group(5).strip().replace('MARKET ~', '').strip()
+        targets_block = match_simple_pair.group(6)
+        stop_loss = match_simple_pair.group(7).strip()
         
         targets = re.findall(r"TARGET\s*\d+\s*:\s*([\d\.]+)", targets_block, re.IGNORECASE)
         cleaned_targets = [t.replace(',', '') for t in targets]
@@ -125,7 +126,8 @@ def parse_full_signal(text):
             "entry": entry,
             "targets": cleaned_targets,
             "stop_loss": stop_loss,
-            "leverage": leverage
+            "leverage": leverage,
+            "notes": notes
         }
 
     # ------------------------------------------------------------------
